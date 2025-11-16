@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masaka Parents Secondary School - Home</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-maroon: #8B4367;
+            --light-maroon: #A6577B;
+            --white: #ffffff;
+            --light-gray: #f5f5f5;
+            --dark-gray: #333;
+            --text-gray: #666;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark-gray);
+        }
+
+        /* Layout: remove whitespace at top & bottom */
+        html, body {
+            height: 100%;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            margin: 0; /* ensure no default margins */
+        }
+
+        /* Push footer to the bottom when content is short */
+        footer {
+            margin-top: auto;
+        }
+
+        /* Header Styles */
+        header {
+            background: var(--white);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .top-bar {
+            background: var(--primary-maroon);
+            color: var(--white);
+            padding: 10px 0;
+        }
+
+        .top-bar .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .contact-info {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            font-size: 14px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            color: var(--white);
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .social-links a:hover {
+            opacity: 0.7;
+        }
+
+        .header-main {
+            padding: 15px 0;
+        }
+
+        .header-main .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            width: 70px;
+            height: 70px;
+            background: var(--primary-maroon);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: bold;
+            font-size: 24px;
+            overflow: hidden; /* ensure img stays inside circle */
+        }
+
+        .logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* make image cover the circle */
+            display: block;
+        }
+
+        .school-name h1 {
+            color: var(--primary-maroon);
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .school-name p {
+            color: var(--text-gray);
+            font-size: 14px;
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--light-maroon);
+        }
+
+        nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+        }
+
+        .nav-menu li {
+            position: relative;
+        }
+
+        .nav-menu a {
+            display: block;
+            padding: 15px 20px;
+            color: var(--white);
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            background: var(--primary-maroon);
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: var(--primary-maroon);
+            color: var(--white);
+            border: none;
+            padding: 10px 15px;
+            cursor: pointer;
+            font-size: 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(139, 67, 103, 0.8), rgba(139, 67, 103, 0.8)), 
+                        url('images/overview.jpeg');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 100px 20px;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--white);
+            color: var(--primary-maroon);
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--white);
+            color: var(--white);
+            margin-left: 10px;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 60px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            color: var(--primary-maroon);
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: var(--text-gray);
+            font-size: 18px;
+        }
+
+        /* Quick Links */
+        .quick-links {
+            background: var(--light-gray);
+        }
+
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .link-card {
+            background: var(--white);
+            padding: 30px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .link-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .link-card .icon {
+            font-size: 48px;
+            color: var(--primary-maroon);
+            margin-bottom: 15px;
+        }
+
+        .link-card h3 {
+            color: var(--primary-maroon);
+            margin-bottom: 10px;
+        }
+
+        .link-card a {
+            color: var(--light-maroon);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* Announcements */
+        .announcements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .announcement-card {
+            background: var(--white);
+            border-left: 4px solid var(--primary-maroon);
+            padding: 25px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            border-radius: 5px;
+        }
+
+        .announcement-card .date {
+            color: var(--light-maroon);
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .announcement-card h3 {
+            color: var(--primary-maroon);
+            margin-bottom: 10px;
+        }
+
+        /* Events Calendar */
+        .events {
+            background: var(--light-gray);
+        }
+
+        .events-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .event-item {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            display: flex;
+            gap: 20px;
+        }
+
+        .event-date {
+            background: var(--primary-maroon);
+            color: var(--white);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            min-width: 80px;
+        }
+
+        .event-date .day {
+            font-size: 32px;
+            font-weight: bold;
+            display: block;
+        }
+
+        .event-date .month {
+            font-size: 14px;
+            display: block;
+        }
+
+        .event-info h3 {
+            color: var(--primary-maroon);
+            margin-bottom: 10px;
+        }
+
+        /* Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            height: 250px;
+            background: var(--light-gray);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .gallery-item::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 48px;
+            opacity: 0.3;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background: var(--light-gray);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .testimonial-card .quote {
+            font-style: italic;
+            color: var(--text-gray);
+            margin-bottom: 20px;
+        }
+
+        .testimonial-card .author {
+            color: var(--primary-maroon);
+            font-weight: bold;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-maroon);
+            color: var(--white);
+            padding: 40px 20px 20px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 20px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section a {
+            color: var(--white);
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .footer-section a:hover {
+            opacity: 0.7;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Search Bar */
+        .search-container {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .search-container input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        .search-container button {
+            padding: 10px 20px;
+            background: var(--primary-maroon);
+            color: var(--white);
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .mobile-toggle {
+                display: block;
+            }
+
+            .nav-menu {
+                display: none;
+                flex-direction: column;
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .nav-menu li {
+                width: 100%;
+            }
+
+            .hero h2 {
+                font-size: 32px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .school-name h1 {
+                font-size: 18px;
+            }
+
+            .btn-secondary {
+                margin-left: 0;
+                margin-top: 10px;
+            }
+        }
+        
+        /* --- Nav interaction rules injected from styles.css --- */
+        /* Smooth transitions for nav links */
+        .nav-menu a {
+            transition: background-color 240ms ease, color 240ms ease, transform 160ms ease, box-shadow 200ms ease;
+            position: relative;
+        }
+
+        /* Subtle lift + shadow on hover and keyboard focus */
+        .nav-menu a:hover,
+        .nav-menu a:focus {
+            background: var(--primary-maroon);
+            color: var(--white);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(139,67,103,0.18);
+            outline: none;
+        }
+
+        /* Visible focus ring only when using keyboard (focus-visible) */
+        .nav-menu a:focus-visible {
+            box-shadow: 0 0 0 4px rgba(166,87,123,0.18), 0 8px 20px rgba(139,67,103,0.18);
+        }
+
+        /* Keep active state consistent */
+        .nav-menu a.active {
+            background: var(--primary-maroon);
+        }
+
+        /* Animated underline for larger screens */
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            left: 20px;
+            right: 20px;
+            bottom: 8px;
+            height: 2px;
+            background: transparent;
+            transition: background-color 200ms ease, transform 200ms ease;
+            transform-origin: center;
+        }
+
+        .nav-menu a:hover::after,
+        .nav-menu a:focus::after,
+        .nav-menu a.active::after {
+            background: rgba(255,255,255,0.12);
+            transform: scaleX(1);
+        }
+
+        /* Ensure mobile/touch doesn't get weird lift */
+        @media (hover: none) {
+            .nav-menu a:hover,
+            .nav-menu a:focus {
+                transform: none;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="header-main">
+            <div class="container">
+                <div class="logo-section">
+                    <div class="logo"><img src="images/logo.jpeg"></div>
+                    <div class="school-name">
+                        <h1>Masaka Parents Secondary School</h1>
+                        <p>Change Your Status</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Navigation -->
+        <nav>
+            <div class="container">
+                <button class="mobile-toggle" onclick="toggleMenu()">☰</button>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="announcements.html">Announcements</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h2>Welcome to Masaka Parents Secondary School</h2>
+        <p>Change Your Status</p>
+        <div>
+            <a href="services.html#admissions" class="btn">Apply Now</a>
+            <a href="about.html" class="btn btn-secondary">Learn More</a>
+        </div>
+    </section>
+
+    <!-- Quick Links -->
+    <section class="quick-links">
+        <div class="container">
+            <div class="section-title">
+                <h2>Quick Access</h2>
+                <p>Find what you need quickly</p>
+            </div>
+            <div class="links-grid">
+                <div class="link-card">
+                    <div class="icon">📚</div>
+                    <h3>Admissions</h3>
+                    <p>Learn about our admission process and requirements</p>
+                    <a href="services.html#admissions">Learn More →</a>
+                </div>
+                <div class="link-card">
+                    <div class="icon">📅</div>
+                    <h3>Academic Calendar</h3>
+                    <p>View important dates and school events</p>
+                    <a href="services.html#calendar">View Calendar →</a>
+                </div>
+                <div class="link-card">
+                    <div class="icon">💰</div>
+                    <h3>Fee Structure</h3>
+                    <p>Information about school fees and payment options</p>
+                    <a href="services.html#fees">View Fees →</a>
+                </div>
+                <div class="link-card">
+                    <div class="icon">👥</div>
+                    <h3>Portal Login</h3>
+                    <p>Access student and parent portal</p>
+                    <a href="#portal">Login →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Latest Announcements -->
+    <section class="announcements-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Latest Announcements</h2>
+                <p>Stay updated with recent news</p>
+            </div>
+            <div class="announcements-grid">
+                <div class="announcement-card">
+                    <div class="date">November 1, 2025</div>
+                    <h3>Mid-Term Examinations Schedule</h3>
+                    <p>Mid-term examinations will commence on November 15th. Students are advised to prepare adequately for all subjects.</p>
+                </div>
+                <div class="announcement-card">
+                    <div class="date">October 28, 2025</div>
+                    <h3>Parent-Teacher Meeting</h3>
+                    <p>All parents are invited to attend the upcoming parent-teacher conference scheduled for November 10th at 2:00 PM.</p>
+                </div>
+                <div class="announcement-card">
+                    <div class="date">October 25, 2025</div>
+                    <h3>Sports Day Event</h3>
+                    <p>Our annual sports day will be held on December 5th. All students are encouraged to participate in various sporting activities.</p>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 30px;">
+                <a href="announcements.html" class="btn">View All Announcements</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Upcoming Events -->
+    <section class="events">
+        <div class="container">
+            <div class="section-title">
+                <h2>Upcoming Events</h2>
+                <p>Mark your calendar</p>
+            </div>
+            <div class="events-list">
+                <div class="event-item">
+                    <div class="event-date">
+                        <span class="day">10</span>
+                        <span class="month">NOV</span>
+                    </div>
+                    <div class="event-info">
+                        <h3>Parent-Teacher Conference</h3>
+                        <p>Meet with teachers to discuss student progress. Location: Main Hall</p>
+                    </div>
+                </div>
+                <div class="event-item">
+                    <div class="event-date">
+                        <span class="day">15</span>
+                        <span class="month">NOV</span>
+                    </div>
+                    <div class="event-info">
+                        <h3>Mid-Term Examinations Begin</h3>
+                        <p>Students should arrive 30 minutes early. Bring required materials.</p>
+                    </div>
+                </div>
+                <div class="event-item">
+                    <div class="event-date">
+                        <span class="day">05</span>
+                        <span class="month">DEC</span>
+                    </div>
+                    <div class="event-info">
+                        <h3>Annual Sports Day</h3>
+                        <p>Inter-house competitions and athletic events. Venue: School Sports Ground</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Preview -->
+    <section class="gallery-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>School Gallery</h2>
+                <p>Glimpses of life at MPSS</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item"><img src="images/studennts1.jpeg", height="250" width="280"></div>
+                <div class="gallery-item"><img src="images/students2.jpeg", height="250" width="280"></div>
+                <div class="gallery-item"><img src="images/olevel.jpeg", height="250" width="280"></div>
+                <div class="gallery-item"><img src="images/alevel.jpeg", height="250" width="280"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>Success Stories</h2>
+                <p>What our community says</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p class="quote">"Masaka Parents Secondary School provided me with an excellent foundation for my academic journey. The teachers are dedicated and supportive."</p>
+                    <p class="author">- Alumni 2023</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="quote">"As a parent, I'm impressed with the holistic approach to education. My child has grown both academically and personally."</p>
+                    <p class="author">- Parent</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="quote">"The school's commitment to excellence and discipline has helped shape me into a better student and individual."</p>
+                    <p class="author">- Current Student</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About MPSS</h3>
+                <p>Masaka Parents Secondary School is committed to providing quality education and nurturing future leaders through excellence in academics, sports, and character development.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="announcements.html">Announcements</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <ul>
+                    <li>Centre No. U156</li>
+                    <li>📍 Masaka, Central Region, Uganda</li>
+                    <li>📞 +256777335453</li>
+                    <li>📧 info@masakaparents.ac.ug</li>
+                    <li>🕒 Mon-Fri: 8:00 AM - 5:00 PM</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Stay Connected</h3>
+                <p>Follow us on social media for updates and news</p>
+                <div class="footer-social">
+                    <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">f<span class="sr-only">Facebook</span></a>
+                    <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)">x<span class="sr-only">X</span></a>
+                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">♢<span class="sr-only">Instagram</span></a>
+                    <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube">▶<span class="sr-only">YouTube</span></a>
+                </div>
+                <div class="search-container">
+                    <input type="text" placeholder="Search..." id="searchInput">
+                    <button onclick="performSearch()">Search</button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Masaka Parents Secondary School. All rights reserved. | Privacy Policy | Terms of Service</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById('navMenu');
+            menu.classList.toggle('active');
+        }
+
+        function performSearch() {
+            const query = document.getElementById('searchInput').value;
+            if (query.trim()) {
+                alert('Search functionality: Searching for "' + query + '"');
+                // Implement actual search functionality here
+            }
+        }
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const menu = document.getElementById('navMenu');
+            const toggle = document.querySelector('.mobile-toggle');
+            
+            if (!menu.contains(event.target) && !toggle.contains(event.target)) {
+                menu.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
